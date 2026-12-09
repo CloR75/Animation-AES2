@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Formation en présentiel pour les étudiants DEAES : Animation sociale et citoyenne, principes et mise en pratique.">
+  <title>Animation sociale et citoyenne – APF Formation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --jaune: #F7A916; --creme: #FDF7EE; --vert: #A7C485;
+      --gris: #D9D9D9; --bleu: #00536A; --orange: #E6631D;
+      --ivoire: #FFF6E4; --vert-fonce: #729B86; --texte: #17343B;
+      --blanc: #fff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--texte); background: var(--creme); font-family: Poppins, sans-serif; font-weight: 400; line-height: 1.65; }
+    a { color: var(--bleu); }
+    a:focus-visible, summary:focus-visible, .button:focus-visible { outline: 3px solid var(--orange); outline-offset: 4px; }
+    .skip-link { position: absolute; left: -9999px; top: 0; background: var(--blanc); padding: .8rem; z-index: 20; }
+    .skip-link:focus { left: 1rem; }
+    .wrap { width: min(1120px, calc(100% - 2.5rem)); margin-inline: auto; }
+    header { background: var(--ivoire); border-bottom: 5px solid var(--jaune); }
+    .topbar { display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.2rem 0; }
+    .logo { display: block; width: min(190px, 42vw); height: auto; }
+    .top-label { color: var(--bleu); font-size: .9rem; font-weight: 700; text-align: right; }
+    .hero { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 2.5rem; padding: 2.5rem 0 3rem; }
+    .eyebrow { color: var(--orange); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; font-size: .82rem; }
+    h1 { color: var(--bleu); font-size: clamp(2rem, 4vw, 3.5rem); line-height: 1.12; margin: .55rem 0 1rem; font-weight: 900; }
+    h1 span { display: block; color: var(--texte); font-size: .58em; font-weight: 700; margin-top: .55rem; }
+    .lead { font-size: 1.05rem; max-width: 62ch; }
+    .hero-image { width: 100%; max-height: 390px; object-fit: cover; border-radius: 22px; border: 6px solid var(--blanc); }
+    .facts { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+    .fact { background: var(--blanc); border-left: 5px solid var(--jaune); border-radius: 8px; padding: .65rem .9rem; font-weight: 700; }
+    main { padding: 2.5rem 0 4rem; }
+    section { margin: 0 0 3rem; }
+    h2 { color: var(--bleu); font-size: clamp(1.5rem, 2.6vw, 2.1rem); line-height: 1.2; margin: 0 0 1rem; font-weight: 900; }
+    h3 { color: var(--bleu); font-size: 1.15rem; margin: 0 0 .5rem; font-weight: 700; }
+    .intro-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 1.25rem; }
+    .panel { background: var(--blanc); padding: 1.4rem; border-radius: 14px; border: 1px solid var(--gris); }
+    .panel.accent { background: var(--ivoire); border-color: var(--jaune); }
+    ul { padding-left: 1.25rem; }
+    li { margin: .35rem 0; }
+    .objectives { columns: 2; column-gap: 2.5rem; }
+    .objectives li { break-inside: avoid; margin-bottom: .65rem; }
+    .module { background: var(--blanc); border: 1px solid var(--gris); border-radius: 12px; margin: .8rem 0; overflow: hidden; }
+    .module summary { cursor: pointer; list-style: none; padding: 1.1rem 1.25rem; color: var(--bleu); font-weight: 700; display: flex; justify-content: space-between; gap: 1rem; align-items: center; }
+    .module summary::-webkit-details-marker { display: none; }
+    .module summary::after { content: "+"; color: var(--orange); font-size: 1.5rem; line-height: 1; }
+    .module[open] summary::after { content: "−"; }
+    .module-content { padding: 0 1.25rem 1.25rem; border-top: 1px solid var(--gris); }
+    .exercise { background: var(--ivoire); border-left: 4px solid var(--vert-fonce); padding: .8rem 1rem; margin: 1rem 0 0; border-radius: 4px; }
+    .workshops { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .workshop { background: var(--ivoire); border-radius: 12px; padding: 1.2rem; border-top: 5px solid var(--vert-fonce); }
+    .schedule { width: 100%; border-collapse: collapse; background: var(--blanc); border-radius: 12px; overflow: hidden; }
+    .schedule th, .schedule td { padding: .8rem 1rem; text-align: left; border-bottom: 1px solid var(--gris); vertical-align: top; }
+    .schedule th { color: var(--blanc); background: var(--bleu); }
+    .schedule tr:last-child td { border-bottom: 0; }
+    .video-frame { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #e8e8e8; border-radius: 14px; overflow: hidden; }
+    .video-frame iframe { width: 100%; height: 100%; border: 0; }
+    .video-note { margin-top: .7rem; font-size: .92rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1rem; }
+    .button { display: inline-block; padding: .8rem 1.1rem; border-radius: 8px; background: var(--bleu); color: var(--blanc); text-decoration: none; font-weight: 700; }
+    .button.secondary { background: var(--orange); }
+    .map { width: 100%; min-height: 330px; border: 0; border-radius: 14px; }
+    .access { background: var(--ivoire); border-left: 5px solid var(--jaune); padding: 1.2rem 1.4rem; border-radius: 8px; }
+    footer { background: var(--bleu); color: var(--blanc); padding: 2rem 0; }
+    footer a { color: var(--blanc); }
+    footer p { margin: .35rem 0; }
+    .footer-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+    @media (max-width: 760px) {
+      .hero, .intro-grid, .workshops, .footer-grid { grid-template-columns: 1fr; }
+      .hero { padding-top: 1.5rem; }
+      .hero-image { max-height: 300px; }
+      .objectives { columns: 1; }
+      .schedule { font-size: .9rem; }
+      .schedule th, .schedule td { padding: .65rem .55rem; }
+      .topbar { align-items: flex-start; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu principal</a>
+  <header>
+    <div class="wrap">
+      <div class="topbar">
+        <a href="https://formation.apf.asso.fr/" aria-label="APF Formation – page d’accueil">
+          <img class="logo" src="logo.png" alt="APF Formation">
+        </a>
+        <div class="top-label">Formation des étudiants DEAES<br>Présentiel · 7 heures</div>
+      </div>
+      <div class="hero">
+        <div>
+          <div class="eyebrow">Formation professionnelle</div>
+          <h1>Animation sociale et citoyenne <span>Principes et mise en pratique</span></h1>
+          <p class="lead">Comprendre les principes de l’animation sociale et citoyenne et découvrir des méthodes concrètes pour favoriser la participation, l’expression, les relations sociales et l’exercice de la citoyenneté des personnes accompagnées.</p>
+          <div class="facts">
+            <div class="fact">Mardi 15 décembre 2026</div>
+            <div class="fact">9 h – 17 h</div>
+            <div class="fact">APF Formation · Paris 13e</div>
+          </div>
+        </div>
+        <img class="hero-image" src="Image-AES.png" alt="Illustration de l’animation sociale et citoyenne auprès de personnes en situation de handicap">
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="wrap">
+    <section aria-labelledby="finalite">
+      <div class="intro-grid">
+        <div class="panel">
+          <h2 id="finalite">La finalité de la formation</h2>
+          <p>L’animation sociale et citoyenne contribue à favoriser la participation, l’expression, les relations sociales et l’exercice de la citoyenneté des personnes accompagnées.</p>
+          <p>À travers des apports théoriques, des situations professionnelles et des ateliers pratiques, les participants seront amenés à expérimenter différentes techniques d’animation et à identifier comment les transposer dans leur établissement ou sur leur lieu de stage.</p>
+        </div>
+        <div class="panel accent">
+          <h3>Informations pratiques</h3>
+          <p><strong>Public :</strong> étudiants en formation initiale au diplôme d’État d’accompagnant éducatif et social (DEAES), intervenant ou réalisant un stage auprès de personnes en situation de handicap, enfants ou adultes, en établissement médico-social.</p>
+          <p><strong>Prérequis :</strong> aucun.</p>
+          <p><strong>Modalité :</strong> présentiel.</p>
+          <p><strong>Intervenante :</strong> experte de l’animation sociale et citoyenne, ancienne animatrice en EHPAD.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="objectifs">
+      <h2 id="objectifs">Les objectifs pédagogiques</h2>
+      <p>À l’issue de la formation, les participants seront capables de :</p>
+      <ul class="objectives">
+        <li>Identifier les principales finalités de l’animation sociale et citoyenne auprès des personnes en situation de handicap.</li>
+        <li>Distinguer une animation favorisant la participation sociale d’une activité principalement occupationnelle, à partir de situations concrètes.</li>
+        <li>Repérer les besoins, les intérêts et les possibilités de participation des personnes accompagnées dans une situation d’animation donnée.</li>
+        <li>Construire une proposition d’animation simple et réalisable en établissement, à partir d’une trame méthodologique.</li>
+        <li>Expérimenter des techniques d’animation et proposer des adaptations permettant de favoriser la participation des personnes accompagnées.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="programme">
+      <h2 id="programme">Le contenu de la journée</h2>
+      <p>Les quatre séquences alternent apports, analyse de situations, conception collective et expérimentation de techniques d’animation.</p>
+
+      <details class="module" open>
+        <summary>1. Comprendre les fondements de l’animation sociale et citoyenne</summary>
+        <div class="module-content">
+          <ul>
+            <li>Les finalités de l’animation sociale et citoyenne dans l’accompagnement des personnes en situation de handicap.</li>
+            <li>La place de l’animation dans l’accompagnement de la vie sociale et relationnelle.</li>
+            <li>Les notions de participation, d’expression, de choix, d’autodétermination et de citoyenneté.</li>
+            <li>La posture de l’accompagnant : favoriser la participation de la personne, respecter ses choix et soutenir son expression.</li>
+            <li>La distinction entre animation et activité occupationnelle.</li>
+          </ul>
+          <div class="exercise"><strong>Exercice – Analyse de situations :</strong> à partir de situations professionnelles, les participants repèrent les objectifs poursuivis, la place laissée à la personne et les leviers favorisant sa participation.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary>2. Préparer une animation sociale et citoyenne</summary>
+        <div class="module-content">
+          <ul>
+            <li>Identifier les envies, les intérêts, les besoins et les possibilités de participation des personnes accompagnées.</li>
+            <li>Définir l’intention et les objectifs d’une animation.</li>
+            <li>Choisir une activité et identifier les moyens matériels et humains nécessaires.</li>
+            <li>Organiser les différentes étapes de l’animation.</li>
+            <li>Anticiper les adaptations possibles en fonction des capacités, des besoins et des préférences des participants.</li>
+            <li>Prendre en compte le contexte de l’établissement et les possibilités de mise en œuvre.</li>
+          </ul>
+          <div class="exercise"><strong>Exercice pratique – Élaboration d’une fiche animation :</strong> les participants travaillent en groupes constitués selon le public accompagné (enfants ou adultes). Chaque groupe s’appuie sur une situation fictive ou une expérience de terrain et utilise une trame méthodologique commune. Une restitution collective permet de comparer les propositions et de repérer les points communs et les adaptations liées aux contextes.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary>3. Expérimenter des techniques d’animation</summary>
+        <div class="module-content">
+          <div class="workshops">
+            <article class="workshop">
+              <h3>Atelier 1 – Création de poèmes acrostiches</h3>
+              <ul>
+                <li>Découverte et expérimentation d’une technique d’expression créative.</li>
+                <li>Utilisation de mots, de lettres et d’idées pour construire un poème.</li>
+                <li>Exploration des possibilités de personnalisation et d’adaptation de la technique.</li>
+                <li>Réflexion sur la place de l’expression personnelle, des choix et de la participation.</li>
+              </ul>
+            </article>
+            <article class="workshop">
+              <h3>Atelier 2 – Collage et découpage : technique du Décopatch</h3>
+              <ul>
+                <li>Découverte et expérimentation d’une technique de décoration par collage de papiers sur un support.</li>
+                <li>Choix des papiers, des motifs et personnalisation d’une réalisation.</li>
+                <li>Identification de différentes façons de participer aux étapes de l’activité.</li>
+                <li>Réflexion sur les adaptations possibles en fonction des capacités, des besoins et des préférences des personnes.</li>
+              </ul>
+            </article>
+          </div>
+          <div class="exercise"><strong>Modalité commune aux deux ateliers :</strong> tous les participants expérimentent les mêmes techniques, quel que soit le public auprès duquel ils interviennent. Un temps de recul permet d’identifier les conditions de transposition auprès d’enfants comme d’adultes.</div>
+        </div>
+      </details>
+
+      <details class="module">
+        <summary>4. Transposer les activités dans sa pratique professionnelle</summary>
+        <div class="module-content">
+          <ul>
+            <li>Identifier les conditions nécessaires à la mise en œuvre d’une animation dans son établissement ou sur son lieu de stage.</li>
+            <li>Repérer les adaptations possibles selon les personnes accompagnées et le contexte.</li>
+            <li>Identifier les ressources, les contraintes et les relais professionnels mobilisables.</li>
+            <li>Formuler une piste d’animation à expérimenter dans sa pratique professionnelle.</li>
+          </ul>
+          <div class="exercise"><strong>Conclusion :</strong> synthèse des acquis, identification individuelle d’une piste de mise en pratique et évaluation de la formation.</div>
+        </div>
+      </details>
+    </section>
+
+    <section aria-labelledby="journee">
+      <h2 id="journee">Les repères d’organisation de la journée</h2>
+      <p>Répartition indicative à ajuster selon le groupe. La journée représente 7 heures de présence, pauses comprises.</p>
+      <div style="overflow-x:auto">
+        <table class="schedule">
+          <thead><tr><th scope="col">Temps</th><th scope="col">Séquence</th><th scope="col">Durée</th></tr></thead>
+          <tbody>
+            <tr><td>Matinée</td><td>Accueil et tour de table</td><td>30 min</td></tr>
+            <tr><td>Matinée</td><td>Fondamentaux de l’animation sociale et citoyenne</td><td>1 h 30</td></tr>
+            <tr><td>Matinée</td><td>Pause</td><td>15 min</td></tr>
+            <tr><td>Matinée</td><td>Préparation d’une fiche animation en groupes par public, puis restitution</td><td>1 h</td></tr>
+            <tr><td>Matinée</td><td>Marge de régulation / questions / transitions</td><td>15 min</td></tr>
+            <tr><td>Après-midi</td><td>Atelier poèmes acrostiches</td><td>1 h</td></tr>
+            <tr><td>Après-midi</td><td>Pause</td><td>15 min</td></tr>
+            <tr><td>Après-midi</td><td>Atelier collage et Décopatch</td><td>2 h</td></tr>
+            <tr><td>Après-midi</td><td>Conclusion et évaluation</td><td>15 min</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="video">
+      <h2 id="video">Le mot de l’intervenante</h2>
+      <div class="video-frame">
+        <iframe src="https://app.heygen.com/videos/animation-sociale-et-citoyenne-introduction-f8391e31cbf247f19461ac049eb36ddf" title="Présentation de la formation par l’intervenante" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+      </div>
+      <p class="video-note">Si la vidéo ne s’affiche pas dans cette page, <a href="https://app.heygen.com/videos/animation-sociale-et-citoyenne-introduction-f8391e31cbf247f19461ac049eb36ddf" target="_blank" rel="noopener noreferrer">ouvrez-la directement sur HeyGen</a>.</p>
+    </section>
+
+    <section aria-labelledby="supports">
+      <h2 id="supports">Documents de la formation</h2>
+      <p>Retrouvez les documents utiles à la préparation et au suivi de la journée.</p>
+      <div class="actions">
+        <a class="button" href="Programme.pdf" target="_blank" rel="noopener">Télécharger le programme (PDF)</a>
+        <a class="button secondary" href="Livret-stagiaire.pdf" target="_blank" rel="noopener">Consulter le livret stagiaire (PDF)</a>
+      </div>
+    </section>
+
+    <section aria-labelledby="lieu">
+      <h2 id="lieu">Lieu de la formation</h2>
+      <div class="panel">
+        <h3>APF Formation</h3>
+        <p>9 rue Clisson, 75013 Paris</p>
+        <iframe class="map" title="Carte indiquant APF Formation, 9 rue Clisson à Paris" src="https://www.google.com/maps?q=APF%20Formation%2C%209%20rue%20Clisson%2C%2075013%20Paris&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        <p><a href="https://www.google.com/maps/search/?api=1&query=APF+Formation%2C+9+rue+Clisson%2C+75013+Paris" target="_blank" rel="noopener noreferrer">Ouvrir l’itinéraire dans Google Maps</a></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="pedagogie">
+      <h2 id="pedagogie">Méthodes, moyens et évaluations</h2>
+      <div class="intro-grid">
+        <div class="panel">
+          <h3>Modalités pédagogiques</h3>
+          <p>La méthode pédagogique est active et participative. Elle s’appuie sur des contenus théoriques (présentations, vidéos), des analyses de cas, des ateliers pratiques et des échanges entre les participants.</p>
+          <h3>Moyens et supports pédagogiques</h3>
+          <p>Une salle spacieuse adaptée à la formation, équipée d’un vidéoprojecteur et d’un tableau blanc.</p>
+        </div>
+        <div class="panel">
+          <h3>Modalités d’évaluation et de suivi</h3>
+          <ul>
+            <li><strong>Avant la formation :</strong> questionnaire pour évaluer le niveau de connaissances des objectifs de la formation.</li>
+            <li><strong>Pendant la formation :</strong> plusieurs évaluations pour mesurer la progression de chaque participant.</li>
+            <li><strong>À l’issue de la formation :</strong> questionnaire pour évaluer l’atteinte des objectifs et le niveau de satisfaction.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="access" aria-labelledby="accessibilite">
+      <h2 id="accessibilite">Accessibilité</h2>
+      <p>Pour tout échange ou demande de mise en confort, vous pouvez contacter notre référent handicap à l’adresse : <a href="mailto:apf.formation@apf.asso.fr">apf.formation@apf.asso.fr</a></p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <p><strong>APF Formation</strong></p>
+        <p>9 rue Clisson, 75013 Paris</p>
+        <p><a href="https://formation.apf.asso.fr/" target="_blank" rel="noopener noreferrer">formation.apf.asso.fr</a></p>
+      </div>
+      <div>
+        <p><strong>Contact</strong></p>
+        <p>Clotilde REIMPRECHT</p>
+        <p><a href="mailto:clotilde.reimprecht@apf.asso.fr">clotilde.reimprecht@apf.asso.fr</a></p>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
